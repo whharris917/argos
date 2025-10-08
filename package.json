@@ -1,0 +1,13 @@
+{
+  "name": "argos",
+  "version": "1.0.0",
+  "description": "Argos - Desktop IDE for visualizing Python project structure analyzed by Atlas",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^27.0.0"
+  },
+  "devDependencies": {}
+}

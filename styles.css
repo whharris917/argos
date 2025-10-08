@@ -1,0 +1,288 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #1e1e1e;
+  color: #cccccc;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Menu Bar */
+#menuBar {
+  background-color: #2d2d30;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #3e3e42;
+}
+
+#menuBar button {
+  background-color: #0e639c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+#menuBar button:hover:not(:disabled) {
+  background-color: #1177bb;
+}
+
+#menuBar button:disabled {
+  background-color: #3e3e42;
+  color: #666;
+  cursor: not-allowed;
+}
+
+#projectPath {
+  color: #999;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+/* Main Content */
+#mainContent {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar / File Navigator */
+#sidebar {
+  width: 250px;
+  background-color: #252526;
+  border-right: 1px solid #3e3e42;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#explorerHeader {
+  padding: 10px;
+  background-color: #2d2d30;
+  border-bottom: 1px solid #3e3e42;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#explorerHeader h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #999;
+  font-weight: normal;
+  margin: 0;
+}
+
+#toggleExplorerBtn {
+  background-color: #3e3e42;
+  color: #cccccc;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+#toggleExplorerBtn:hover {
+  background-color: #4e4e4e;
+}
+
+#fileTree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  font-family: 'Segoe UI', 'Consolas', sans-serif;
+  font-size: 13px;
+}
+
+#codeTree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  font-family: 'Segoe UI', 'Consolas', sans-serif;
+  font-size: 13px;
+}
+
+.tree-item {
+  padding: 4px 8px 4px 4px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.tree-item:hover {
+  background-color: #2a2d2e;
+}
+
+.tree-item.selected {
+  background-color: #094771;
+}
+
+.tree-item.directory {
+  font-weight: 500;
+}
+
+.tree-item.file {
+  padding-left: 36px;
+}
+
+.tree-item.nested {
+  padding-left: 52px;
+}
+
+.tree-icon {
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+.tree-expand {
+  margin-right: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+  width: 12px;
+  display: inline-block;
+  text-align: center;
+}
+
+.tree-expand:hover {
+  color: #ffffff;
+}
+
+.tree-children {
+  display: none;
+}
+
+.tree-children.expanded {
+  display: block;
+}
+
+/* Editor Panel */
+#editorPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #1e1e1e;
+}
+
+#editorTabs {
+  background-color: #2d2d30;
+  display: flex;
+  border-bottom: 1px solid #3e3e42;
+  min-height: 35px;
+}
+
+.editor-tab {
+  padding: 8px 16px;
+  background-color: #2d2d30;
+  border-right: 1px solid #3e3e42;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-tab:hover {
+  background-color: #1e1e1e;
+}
+
+.editor-tab.active {
+  background-color: #1e1e1e;
+  border-bottom: 2px solid #0e639c;
+}
+
+.tab-close {
+  margin-left: 8px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.tab-close:hover {
+  opacity: 1;
+}
+
+#editorContent {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+#welcomeScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666;
+}
+
+#welcomeScreen h2 {
+  font-size: 24px;
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+
+#codeEditor {
+  width: 100%;
+  height: 100%;
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  border: none;
+  padding: 16px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+}
+
+/* Status Bar */
+#statusBar {
+  background-color: #007acc;
+  color: white;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-top: 1px solid #3e3e42;
+}
+
+/* Utility classes */
+.hidden {
+  display: none !important;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4e4e4e;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>Argos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Menu Bar -->
+    <div id="menuBar">
+      <button id="openProjectBtn">Open Project</button>
+      <button id="saveFileBtn" disabled>Save</button>
+      <span id="projectPath"></span>
+    </div>
+
+    <!-- Main Content Area -->
+    <div id="mainContent">
+      <!-- Left Sidebar: File Navigator -->
+      <div id="sidebar">
+        <div id="explorerHeader">
+          <h3 id="explorerTitle">File Explorer</h3>
+          <button id="toggleExplorerBtn" title="Toggle view">⇄</button>
+        </div>
+        <div id="fileTree"></div>
+        <div id="codeTree" class="hidden"></div>
+      </div>
+
+      <!-- Right Panel: Text Editor -->
+      <div id="editorPanel">
+        <div id="editorTabs"></div>
+        <div id="editorContent">
+          <div id="welcomeScreen">
+            <h2>Welcome to Argos</h2>
+            <p>Open a Python project to get started</p>
+          </div>
+          <textarea id="codeEditor" class="hidden"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div id="statusBar">
+      <span id="statusText">Ready</span>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
